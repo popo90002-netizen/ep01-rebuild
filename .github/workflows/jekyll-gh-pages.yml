@@ -1,3 +1,4 @@
+
 name: Deploy EP01
 
 on:
@@ -26,17 +27,18 @@ jobs:
         with:
           node-version: 20
 
-- name: Install dependencies
-  working-directory: ./ep01-rebuild
-  run: npm install
+      - name: Install dependencies
+        working-directory: ./ep01-rebuild
+        run: npm install
 
       - name: Build
+        working-directory: ./ep01-rebuild
         run: npm run build
 
-- name: Upload artifact
-  uses: actions/upload-pages-artifact@v3
-  with:
-    path: ./ep01-rebuild/dist
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./ep01-rebuild/dist
 
   deploy:
     environment:
