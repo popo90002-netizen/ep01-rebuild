@@ -120,7 +120,10 @@ function Diagnostics() {
 }
 export default function App() {
   return <Shell><Routes>
-    <Route path="/" element={<Home/>}/>
+<Route
+  path="/"
+  element={<Navigate to="/flow04_location/l0" replace />}
+/>
     <Route path="/__status" element={<Page title="연결 진단"><Diagnostics/></Page>}/>
     <Route path="*" element={<GenericRoute/>}/>
   </Routes></Shell>
